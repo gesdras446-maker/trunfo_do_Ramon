@@ -33,7 +33,12 @@ class CardController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name' => ['requirid', 'max:255'],
+            'class' => ['required', 'max:255'],
+            'is_super' => ['nullable'],
+            'size' => ['required']
+        ])
     }
 
     /**
